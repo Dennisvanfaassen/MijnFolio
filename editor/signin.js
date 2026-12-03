@@ -23,7 +23,7 @@ const SignIn=(()=>{
       $("#password-hint").hidden=mode==="login";$("#forgot-action").hidden=mode!=="login";
       $("#recovery-field").hidden=mode!=="recover";code.required=mode==="recover";
       password.value="";code.value="";showPassword(false);error.hidden=true;form.hidden=false;$("#save-code").hidden=true;
-      document.title=verb+" — Folio";if(focus)email.focus();
+      document.title=verb+" — MijnFolio";if(focus)email.focus();
     }
     function problem(e){error.textContent=e.message||"Openen is mislukt. Probeer het opnieuw.";error.hidden=false}
     function setBusy(state){
@@ -36,7 +36,7 @@ const SignIn=(()=>{
       pending=account;$("#gate-title").textContent="Je herstelcode.";
       $("#gate-intro").textContent="Bewaar deze code op een veilige plek. Hiermee kun je een nieuw wachtwoord instellen en je cv’s terugkrijgen.";
       form.reset();form.hidden=true;$("#gate-switch").hidden=true;$("#save-code").hidden=false;$("#issued-code").value=account.code;
-      document.title="Herstelcode — Folio";$("#download-code").focus();
+      document.title="Herstelcode — MijnFolio";$("#download-code").focus();
     }
     $("#toggle-password").addEventListener("click",()=>showPassword(password.type==="password"));
     $("#gate-switch button").addEventListener("click",()=>{if(!busy)setMode(mode==="login"?"register":"login")});

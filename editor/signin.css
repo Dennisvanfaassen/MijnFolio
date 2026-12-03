@@ -36,6 +36,10 @@
 #issued-code { font-size: 12px; }
 .auth-local { display: flex; align-items: center; gap: 8px; margin: 0; color: #b2b4a8; font-size: 12px; }
 .auth-local svg { width: 14px; height: 14px; }
+.auth-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+.gate-back, .gate-back:visited { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--gate-muted); font: inherit; font-size: 13px; text-decoration: none; }
+.gate-back:hover, .gate-back:focus-visible { color: #f5f4ed; text-decoration: underline; text-underline-offset: 4px; }
+.gate-back:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 4px; }
 .auth-art {
   position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0;
   margin: 9px 9px 9px 0; min-height: 490px; border-radius: 16px; overflow: hidden;

@@ -6,7 +6,7 @@ MijnFolio is een Nederlandstalige cv-editor met verschillende ontwerpen en kleur
 
 ## De website op GitHub Pages
 
-De branch **gh-pages** bevat de openbare website en de cv-studio. Bezoekers kunnen direct een cv maken, bewerken en exporteren. De studio bewaart documenten in de browser van de bezoeker (IndexedDB). De prijzensectie beschrijft de komende online werkruimte. De statische website verwerkt geen bestellingen of betalingen.
+De branch **gh-pages** bevat de openbare website en de cv-studio. Bezoekers loggen in met e-mailadres en wachtwoord. Een nieuw account wordt in deze browser aangemaakt. Met een herstelcode kan de gebruiker het wachtwoord herstellen. De studio bewaart cv’s per account in IndexedDB op dit apparaat. Eerder gemaakte cv’s uit de werkruimte zonder account zijn via de veelgestelde vragen als bewerkbare kopie te downloaden. De prijzensectie beschrijft de komende online werkruimte. De statische website verwerkt geen bestellingen of betalingen.
 
 Voor GitHub Pages is de publicatiebron **Deploy from a branch → gh-pages → / (root)**. Bouw na een wijziging de inhoud van de publicatiebranch opnieuw vanuit een checkout van **main** met Node.js 24:
 
