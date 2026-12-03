@@ -7,4 +7,5 @@ data/
 *.key
 node_modules/
 editor/dist/
+pages-dist/
 MijnFolio.html

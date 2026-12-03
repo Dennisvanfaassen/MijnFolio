@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Folio — CV-studio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="designs.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="paperdeck.css">
+  <link rel="stylesheet" href="signin.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body class="locked">
+  <main id="account-gate" aria-label="Toegang tot Folio">
+    <div class="auth-frame">
+      <section class="auth-left" aria-labelledby="gate-title">
+        <div class="auth-wordmark"><span class="brandmark" aria-hidden="true"><i></i><i></i></span>Folio<span class="auth-product">CV Studio</span></div>
+        <div class="auth-center">
+          <div class="auth-intro"><h1 id="gate-title">Welkom terug.</h1><p id="gate-intro">Log in om verder te werken aan je cv’s.</p></div>
+          <form id="account-form">
+            <label class="gate-field">E-mailadres<input id="gate-email" type="email" name="email" autocomplete="username" maxlength="254" placeholder="naam@voorbeeld.nl" required></label>
+            <label class="gate-field" id="recovery-field" hidden>Herstelcode<input id="gate-code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="80"></label>
+            <label class="gate-field"><span id="password-label">Wachtwoord</span><span class="gate-password"><input id="gate-password" type="password" name="password" autocomplete="current-password" maxlength="256" placeholder="Je wachtwoord" required><button type="button" class="password-eye" id="toggle-password" aria-label="Wachtwoord tonen" aria-pressed="false"></button></span></label>
+            <div class="gate-help"><span id="password-hint" hidden>Gebruik minimaal 12 tekens.</span><button type="button" id="forgot-action">Wachtwoord vergeten?</button></div>
+            <p class="gate-error" id="gate-error" role="alert" hidden></p>
+            <button type="submit" class="gate-primary" id="gate-submit"><span>Inloggen</span><span aria-hidden="true">→</span></button>
+          </form>
+          <div id="save-code" hidden><label class="gate-field">Jouw herstelcode<input id="issued-code" readonly spellcheck="false"></label><button class="gate-outline" id="download-code" type="button">Herstelcode downloaden</button><button class="gate-primary" id="enter-account" type="button">Naar mijn cv’s <span aria-hidden="true">→</span></button></div>
+          <p class="gate-switch" id="gate-switch"><span>Nog geen account?</span> <button type="button">Account aanmaken</button></p>
+        </div>
+        <p class="auth-local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lokale werkruimte op dit apparaat</p>
+      </section>
+      <aside class="auth-art" aria-label="Ontwerpcollectie" aria-roledescription="carrousel">
+        <button type="button" id="art-expand" class="art-expand" aria-haspopup="dialog" aria-controls="showcase-dialog"><span data-icon="expand"></span>Vergroten</button>
+        <div class="auth-preview" id="art-stage" aria-hidden="true">
+          <div class="deck-reveal"><span id="art-shadow" class="deck-shadow"></span><div id="art-deck" class="paper-deck"></div></div>
+        </div>
+        <div class="art-caption"><div><span class="art-kicker">Uit de ontwerpcollectie</span><p id="art-name" aria-live="polite" aria-atomic="true">Maison</p></div>
+          <div class="art-nav"><button type="button" id="art-prev" aria-label="Vorig ontwerp">←</button><span class="art-counter" id="art-count" aria-hidden="true">01 / 06</span><button type="button" id="art-next" aria-label="Volgend ontwerp">→</button></div>
+        </div>
+      </aside>
+    </div>
+    <dialog id="showcase-dialog" aria-labelledby="reader-title" aria-describedby="reader-description">
+      <header class="reader-head"><div><h2 id="reader-title" aria-live="polite">Maison</h2><p id="reader-description"></p></div><button type="button" id="reader-close" class="reader-icon" aria-label="Voorbeeld sluiten" autofocus><span data-icon="x"></span></button></header>
+      <div id="reader-scroll" tabindex="0" role="region" aria-label="Vergroot cv-voorbeeld"><div id="reader-paper" class="mini-stage" role="document" aria-label="Eerste pagina van het voorbeeld-cv"></div></div>
+      <footer class="reader-foot">
+        <div class="reader-palettes"><span id="reader-scheme"></span><div id="reader-colors" role="group" aria-label="Kleurenschema kiezen"></div></div>
+        <div class="reader-controls"><button type="button" id="reader-zoom" class="reader-zoom" aria-pressed="false">Ware grootte</button>
+          <button type="button" id="reader-prev" class="reader-icon" aria-label="Vorig ontwerp">←</button><button type="button" id="reader-next" class="reader-icon" aria-label="Volgend ontwerp">→</button></div>
+      </footer>
+    </dialog>
+  </main>
+  <div id="shell" hidden>
+    <aside class="app-rail" aria-label="Folio">
+      <a class="brand" href="#" data-action="home" aria-label="Folio, mijn cv’s"><span class="brandmark" aria-hidden="true"><i></i><i></i></span><b>Folio</b></a>
+      <nav class="rail-nav" aria-label="Hoofdnavigatie">
+        <button id="nav-home" class="rail-button" data-action="home" title="Mijn cv’s" aria-label="Mijn cv’s"><span data-icon="grid"></span></button>
+        <button id="nav-editor" class="rail-button selected" data-action="editor" title="CV-editor" aria-label="CV-editor" aria-current="page"><span data-icon="edit-file"></span></button>
+        <span class="rail-rule" aria-hidden="true"></span>
+        <button class="rail-button" data-action="new" title="Nieuw cv" aria-label="Nieuw cv"><span data-icon="plus"></span></button>
+      </nav>
+      <button id="nav-account" class="rail-button account-button" data-action="account" title="Mijn account" aria-label="Mijn account" data-icon="user"></button>
+    </aside>
+    <main id="workspace" data-mobile="preview">
+      <section class="docbar">
+        <div class="doc-name"><div class="crumb"><button data-action="home">Mijn cv’s</button><span aria-hidden="true">/</span> Editor <span id="mobile-status-slot"></span></div>
+          <div class="title-row"><h1 id="doc-title">CV-editor</h1><button class="icon-btn" data-action="rename" aria-label="Cv hernoemen" title="Cv hernoemen" data-icon="pencil"></button></div>
+        </div>
+        <div class="doc-actions">
+          <button class="btn secondary gallery-launch" data-action="gallery"><span data-icon="layers"></span>Ontwerpen</button>
+          <button class="btn primary" data-action="print"><span data-icon="download"></span>Exporteer PDF</button>
+          <button class="icon-btn more-btn" data-action="options" aria-label="Documentopties" title="Documentopties" data-icon="dots"></button></div>
+      </section>
+      <div class="mobile-switch" role="group" aria-label="Werkweergave">
+        <button data-action="mobile-pane" data-pane="edit" aria-pressed="false"><span data-icon="sliders"></span>Bewerken</button>
+        <button data-action="mobile-pane" data-pane="preview" aria-pressed="true"><span data-icon="sheets"></span>Voorbeeld</button>
+      </div>
+      <div class="studio">
+        <aside class="sidebar" id="inspector" aria-label="Cv bewerken">
+          <div class="tabs" role="group" aria-label="Editorpanelen"><button class="active" data-action="tab" data-tab="content" aria-pressed="true"><span data-icon="text"></span>Inhoud</button><button data-action="tab" data-tab="design" aria-pressed="false"><span data-icon="sliders"></span>Vormgeving</button></div>
+          <div id="panel"></div>
+          <div class="side-status"><span id="save-status" role="status"></span></div>
+        </aside>
+        <section class="canvas" aria-label="Documentvoorbeeld">
+          <header class="canvas-bar"><div class="canvas-title"><span data-icon="sheets"></span><strong>Voorbeeld</strong><span class="format">A4</span></div>
+            <button class="focus-button" data-action="focus-canvas" aria-controls="inspector" aria-pressed="false" aria-label="Werkvlak vergroten" title="Werkvlak vergroten"><span data-icon="expand"></span></button></header>
+          <div id="viewport" tabindex="0" aria-label="Cv-pagina’s"><div id="pages"></div></div>
+          <div class="canvas-foot"><div class="canvas-meta"><span id="canvas-design"></span><span class="meta-dot" aria-hidden="true">·</span><span id="page-count"></span></div><div class="zoom" role="group" aria-label="Zoomniveau"><button data-action="zoom-out" aria-label="Verkleinen" data-icon="minus"></button><button id="zoom-label" data-action="zoom-fit" aria-label="Pagina passend maken" title="Pagina passend maken">Auto</button><button data-action="zoom-in" aria-label="Vergroten" data-icon="plus"></button></div></div>
+        </section>
+      </div>
+    </main>
+    <main id="library-view" hidden></main>
+  </div>
+  <div id="measure" aria-hidden="true"></div>
+  <div id="print-pages" aria-hidden="true"></div>
+  <dialog id="dialog" aria-labelledby="modal-title"><form id="dialog-form" novalidate><header class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" type="button" data-action="close" aria-label="Sluiten" data-icon="x"></button></header><div id="modal-body"></div><footer id="modal-foot"></footer></form></dialog>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="guide-wizard" aria-labelledby="wizard-title">
+    <header class="guide-head"><div><p id="wizard-progress"></p><h2 id="wizard-title" tabindex="-1"></h2></div><button type="button" class="icon-btn" data-guide="exit" title="Sluiten" aria-label="Begeleiding sluiten" data-icon="x"></button></header>
+    <div class="guide-meter" aria-hidden="true"><i></i></div>
+    <form id="wizard-form" novalidate><div id="wizard-body"></div><p id="wizard-error" role="alert" hidden></p>
+      <footer class="wizard-foot"><button type="button" class="text-btn" data-guide="exit">Stoppen</button><div><button type="button" class="btn secondary" data-guide="back">Vorige</button><button type="submit" class="btn primary" id="wizard-next">Volgende</button></div></footer>
+    </form>
+  </dialog>
+  <dialog id="guide-tour" aria-labelledby="tour-title" aria-describedby="tour-copy">
+    <div class="tour-ring" aria-hidden="true"></div>
+    <section class="tour-card"><header><p id="tour-progress"></p><button type="button" class="icon-btn" data-tour="exit" aria-label="Rondleiding sluiten" data-icon="x"></button></header>
+      <h2 id="tour-title" tabindex="-1"></h2><p id="tour-copy"></p>
+      <button type="button" class="text-btn tour-create" data-tour="create" hidden>Eerste cv maken →</button>
+      <footer><button type="button" class="text-btn" data-tour="exit">Tour stoppen</button><button type="button" class="btn secondary" data-tour="back">Vorige</button><button type="button" class="btn primary" data-tour="next">Volgende</button></footer>
+    </section>
+  </dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <script src="designs.js"></script>
+  <script src="model.js"></script>
+  <script src="accounts.js"></script>
+  <script src="layouts.js"></script>
+  <script src="renderer.js"></script>
+  <script src="ratings.js"></script>
+  <script src="portrait.js"></script>
+  <script src="gallery.js"></script>
+  <script src="paperdeck.js"></script>
+  <script src="showcase.js"></script>
+  <script src="signin.js"></script>
+  <script src="guide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

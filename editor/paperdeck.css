@@ -1,0 +1,30 @@
+.deck-shadow {
+  pointer-events: none; position: absolute; bottom: -3%; left: 9%; right: 3%; height: 12%; border-radius: 50%;
+  background: #2a281f59; filter: blur(17px); transform: rotate(-4deg);
+}
+.paper-deck {
+  position: absolute; inset: 0; transform-origin: 50% 62%;
+  transform: perspective(1050px) rotateX(0deg) rotateY(0deg);
+  transition: transform 180ms ease-out;
+}
+.is-dragging .paper-deck { transition-duration: 60ms; }
+.specimen-card {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-origin: 50% 65%; background: #f9f8f2;
+  box-shadow: 0 0 0 1px #39362b20,0 2px 3px #201d1833,3px 8px 13px -4px #302b204d,12px 25px 35px -10px #25251e57;
+  backface-visibility: hidden;
+}
+.paper-light {
+  position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background: linear-gradient(117deg,#f9f3dd22,transparent 30%,#272b232e);
+  box-shadow: inset 0 0 0 1px #fff5;
+}
+.specimen-card[data-pose=front] { z-index: 3; pointer-events: auto; cursor: zoom-in; }
+.specimen-card[data-pose=left],.specimen-card[data-pose=right] { z-index: 2; pointer-events: auto; cursor: pointer; }
+.is-dragging .specimen-card { cursor: grabbing; }
+@media (prefers-reduced-motion:no-preference) {
+  .deck-reveal { animation: paper-arrive 780ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes paper-arrive { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .paper-deck { transition: none; }
+}

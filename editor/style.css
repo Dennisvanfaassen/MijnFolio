@@ -1,0 +1,40 @@
+/* Document layout and its identical A4 print geometry. */
+:root{--paper-font:"Baskervville",Georgia,"Times New Roman",serif} *{box-sizing:border-box}
+.sheet{--tone:#245549;width:210mm;height:297mm;display:flex;flex-direction:column;position:relative;background:#fff;color:#262f2b;padding:15mm 16mm 13mm;line-height:1.52;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:10.4pt;overflow:hidden;overflow-wrap:anywhere}.sheet *{min-width:0}.paper-header{border-top:4px solid var(--tone);padding-top:7mm;padding-bottom:6mm;border-bottom:1px solid #d7dfd9;display:flex;align-items:center;gap:7mm}.identity{flex:1}.cv-name{font:normal 37pt/1.06 var(--paper-font);letter-spacing:-1.6pt;color:var(--tone);margin:0 0 2mm}.cv-role{font-size:12pt;font-weight:600;color:var(--tone);margin:0}.contact-line{margin-top:4mm;display:flex;flex-wrap:wrap;gap:1mm 4mm;font-size:8.6pt;color:#48574e}.photo{width:25mm;height:30mm;object-fit:cover;border-radius:2mm}.paper-content{flex:1;min-height:0;display:flex;gap:8mm;padding-top:6mm}.paper-col{flex:1;display:flex;flex-direction:column;min-width:0;overflow:visible}.paper-col.side{flex:0 0 30%;padding:0 0 0 5mm;border-left:1px solid #d4dfd6}.sheet.kolom .paper-header{background:var(--tone);color:white;padding:8mm;border:0}.sheet.kolom .cv-name,.sheet.kolom .cv-role,.sheet.kolom .contact-line{color:white}.sheet.kolom .paper-col.side{background:#f0f3ef;border:0;padding:5mm;flex-basis:32%}.sheet.atelier .paper-header{border-top:0;border-bottom:3px solid var(--tone);padding:0 0 5mm}.sheet.atelier .cv-name{font-family:"Inter","Segoe UI",sans-serif;font-weight:700;letter-spacing:-2.4pt}.paper-footer{margin-top:5mm;border-top:1px solid #d6ddd5;padding-top:2mm;display:flex;justify-content:space-between;color:#69736c;font-size:8pt;gap:3mm}.cv-heading{font-size:12.3pt;font-weight:680;line-height:1.25;color:var(--tone);margin:4.7mm 0 2.4mm;letter-spacing:-.2pt}.paper-col>.cv-heading:first-child{margin-top:0}.cv-text,.cv-entry-body{white-space:pre-wrap;margin:0 0 1.8mm}.cv-entry{font-weight:650;margin:2mm 0 .4mm;font-size:10.7pt}.cv-entry-meta{color:#53675d;font-size:9.1pt;margin:0 0 1.6mm}.cv-tags{display:flex;flex-wrap:wrap;gap:1.8mm;margin:0 0 1.8mm}.cv-tags>span{background:#f0f3ed;border:1px solid #d9e1d8;padding:.5mm 2mm;border-radius:1.2mm;font-size:9pt}.paper-img{width:100%;max-height:53mm;object-fit:contain;object-position:left center;display:block;margin:1mm 0 2mm}.continuation{font-size:10pt;font-weight:600;color:var(--tone);padding-bottom:3mm;border-bottom:2px solid var(--tone)}#measure{position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none}#print-pages{display:none}
+.paper-col>*{flex:none}.sheet .placeholder{color:#7a877d}
+@page{size:A4 portrait;margin:0}
+.sheet.profielblauw{
+  --sidebar:29.01%;--blue:#006b93;--photo-bg:#096887;--pale:#e5f1f6;--rule:#accddc;
+  padding:15pt 15pt 19pt;font-family:"Segoe UI",Arial,sans-serif;font-size:10.8pt;line-height:1.28;color:#173347;
+}
+.profielblauw[data-custom-tone]{--blue:var(--tone);--photo-bg:color-mix(in srgb,var(--tone) 80%,white);--pale:color-mix(in srgb,var(--tone) 9%,white);--rule:color-mix(in srgb,var(--tone) 30%,white)}
+.profielblauw .paper-header{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);align-items:stretch;gap:0;min-height:105pt;flex-shrink:0;border:0;padding:0;background:var(--tone);color:white}
+.profielblauw .identity{grid-area:1/2;align-self:center;padding:7pt 10pt 9pt 19pt}
+.profielblauw .cv-name{font:700 31pt/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.7pt;color:white;margin:0 0 3pt}
+.profielblauw .cv-role{color:#c5e7f1;font-weight:400;font-size:15pt;line-height:1.2}
+.profielblauw .portrait-cell{grid-area:1/1;background:var(--photo-bg);display:grid;place-items:center}
+.profielblauw .photo,.profielblauw .portrait-initials{width:91pt;height:91pt;border:2pt solid #d1e6eb;border-radius:50%;object-fit:cover}
+.profielblauw .portrait-initials{background:#0e506a;display:grid;place-items:center;color:#e3f0f3;font-weight:600;letter-spacing:.04em;font-size:28pt}
+.profielblauw .paper-content{padding:0;gap:0;min-height:0}
+.profielblauw .paper-col:not(.side){padding:17pt 7pt 4pt 19pt}
+.profielblauw .paper-col.side{order:-1;flex:0 0 var(--sidebar);background:var(--pale);border:0;padding:18pt 10pt 6pt 13pt;font-size:9.9pt}
+.profielblauw .cv-heading{color:var(--tone);font:600 17.1pt/1.17 "Segoe UI",Arial,sans-serif;letter-spacing:-.17pt;margin:13pt 0 5pt;border-bottom:.7pt solid var(--rule);padding-bottom:3pt}
+.profielblauw .side .cv-heading{font-size:14.4pt;line-height:1.22;margin:13pt 0 4pt}
+.profielblauw .paper-col>.cv-heading:first-child{margin-top:0}
+.profielblauw .cv-text{font-size:10.8pt;line-height:1.39;margin:0 0 2.8pt}
+.profielblauw .side .cv-text,.profielblauw .cv-contact{font-size:9.9pt;line-height:1.4;margin:0}
+.profielblauw .entry-block{margin:5pt 0 2.2pt}.profielblauw .cv-heading+.entry-block{margin-top:0}
+.profielblauw .role-line{display:flex;align-items:baseline;gap:6pt;justify-content:space-between}
+.profielblauw .cv-entry{font-size:11.5pt;line-height:1.23;font-weight:600;margin:0}
+.profielblauw .entry-date{flex:none;max-width:45%;text-align:right;color:#405c6b;font-size:8.9pt}
+.profielblauw .entry-org,.profielblauw .cv-group{font-size:10.2pt;color:var(--blue);margin-top:1.5pt}
+.profielblauw .cv-group{font-size:12.1pt;font-weight:600}
+.profielblauw .side .role-line{display:contents}.profielblauw .side .entry-block{display:grid;gap:1pt;margin:2.4pt 0}
+.profielblauw .side .cv-entry{font-size:10.2pt}.profielblauw .side .entry-date{order:3;max-width:none;text-align:left}
+.profielblauw .side .entry-org{font-size:9pt;color:#405c6b;margin:0}
+.profielblauw .paper-footer{display:none}.profielblauw .continuation{padding:5pt 10pt;background:var(--tone);color:white;border:0}
+.cv-note,.rating-detail,.rating-percent{font-size:8.7pt;font-weight:400;color:#405c6b}.cv-note{margin:0 0 4pt}
+.rating-item{margin:0 0 4pt;line-height:1.24}.rating-head,.rating-sub{display:flex;align-items:baseline;justify-content:space-between;gap:5pt}.rating-name{font-size:10.1pt;font-weight:600}.rating-percent{flex:none}.rating-sub{align-items:center;margin-top:1pt}
+.rating-item.bars .rating-sub{display:flex;flex-direction:column;align-items:stretch;gap:1.5pt}.rating-track{background:#aec9d5;height:3.3pt;border-radius:8pt;display:block;width:100%;margin:1pt 0}.rating-fill{display:block;height:100%;border-radius:8pt;background:var(--blue,var(--tone,#006b93))}
+.rating-dots{display:flex;gap:2.5pt;align-items:center;margin-left:auto;flex:none}.rating-dots i{width:5.8pt;height:5.8pt;border-radius:50%;background:#aec9d5}.rating-dots i.filled{background:var(--blue,var(--tone,#006b93))}
+@media print{html,body{margin:0!important;padding:0!important;background:white!important;width:210mm}#shell,#measure,dialog,#toast,#import-file{display:none!important}#print-pages{display:block!important}.sheet{width:210mm;height:297mm;margin:0;box-shadow:none;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet:last-child{break-after:auto;page-break-after:auto}}
