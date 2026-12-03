@@ -1,0 +1,10 @@
+data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.key
+node_modules/
+editor/dist/
+MijnFolio.html
