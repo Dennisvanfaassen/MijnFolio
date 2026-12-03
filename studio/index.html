@@ -510,6 +510,10 @@ dialog::backdrop { background: #33354255; backdrop-filter: blur(5px); -webkit-ba
 #issued-code { font-size: 12px; }
 .auth-local { display: flex; align-items: center; gap: 8px; margin: 0; color: #b2b4a8; font-size: 12px; }
 .auth-local svg { width: 14px; height: 14px; }
+.auth-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+.gate-back, .gate-back:visited { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--gate-muted); font: inherit; font-size: 13px; text-decoration: none; }
+.gate-back:hover, .gate-back:focus-visible { color: #f5f4ed; text-decoration: underline; text-underline-offset: 4px; }
+.gate-back:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 4px; }
 .auth-art {
   position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0;
   margin: 9px 9px 9px 0; min-height: 490px; border-radius: 16px; overflow: hidden;
@@ -654,7 +658,20 @@ body.locked:has(#showcase-dialog[open]) { overflow: hidden; }
     <div class="auth-frame">
       <section class="auth-left" aria-labelledby="gate-title">
         <div class="auth-wordmark"><span class="brandmark" aria-hidden="true"><i></i><i></i></span>MijnFolio<span class="auth-product">CV Studio</span></div>
-        <div class="auth-center"><div class="auth-intro"><h1 id="gate-title">Jouw cv-studio.</h1><p>Werk verder aan je cv of begin met een nieuw ontwerp.</p></div><button id="demo-enter" class="gate-primary" type="button">Open mijn werkruimte</button><p id="demo-error" class="gate-error" role="alert" hidden></p><p class="gate-switch"><a href="../">Terug naar MijnFolio</a></p></div><p class="auth-local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lokale werkruimte op dit apparaat</p>
+        <div class="auth-center">
+          <div class="auth-intro"><h1 id="gate-title">Welkom terug.</h1><p id="gate-intro">Log in om verder te werken aan je cv’s.</p></div>
+          <form id="account-form">
+            <label class="gate-field">E-mailadres<input id="gate-email" type="email" name="email" autocomplete="username" maxlength="254" placeholder="naam@voorbeeld.nl" required></label>
+            <label class="gate-field" id="recovery-field" hidden>Herstelcode<input id="gate-code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="80"></label>
+            <label class="gate-field"><span id="password-label">Wachtwoord</span><span class="gate-password"><input id="gate-password" type="password" name="password" autocomplete="current-password" maxlength="256" placeholder="Je wachtwoord" required><button type="button" class="password-eye" id="toggle-password" aria-label="Wachtwoord tonen" aria-pressed="false"></button></span></label>
+            <div class="gate-help"><span id="password-hint" hidden>Gebruik minimaal 12 tekens.</span><button type="button" id="forgot-action">Wachtwoord vergeten?</button></div>
+            <p class="gate-error" id="gate-error" role="alert" hidden></p>
+            <button type="submit" class="gate-primary" id="gate-submit"><span>Inloggen</span><span aria-hidden="true">→</span></button>
+          </form>
+          <div id="save-code" hidden><label class="gate-field">Jouw herstelcode<input id="issued-code" readonly spellcheck="false"></label><button class="gate-outline" id="download-code" type="button">Herstelcode downloaden</button><button class="gate-primary" id="enter-account" type="button">Naar mijn cv’s <span aria-hidden="true">→</span></button></div>
+          <p class="gate-switch" id="gate-switch"><span>Nog geen account?</span> <button type="button">Account aanmaken</button></p>
+        </div>
+        <div class="auth-bottom"><p class="auth-local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lokale werkruimte op dit apparaat</p><a class="gate-back" href="../"><span aria-hidden="true">←</span> Terug naar MijnFolio</a></div>
       </section>
       <aside class="auth-art" aria-label="Ontwerpcollectie" aria-roledescription="carrousel">
         <button type="button" id="art-expand" class="art-expand" aria-haspopup="dialog" aria-controls="showcase-dialog"><span data-icon="expand"></span>Vergroten</button>
@@ -911,7 +928,147 @@ const Folio = (() => {
   return {templates,colors,kinds,presets,modes,ratings,mode,tone,twoColumns,selectTemplate,starter,moveBlock,uid,copy,esc,entry,section,blank,sample,validate,sessionRepository};
 })();
 </script>
-  
+  <script>"use strict";
+const FolioAccounts=(()=>{
+  const enc=new TextEncoder(),dec=new TextDecoder(),rounds=600000;
+  const random=n=>crypto.getRandomValues(new Uint8Array(n));
+  const emailKey=value=>String(value).trim().toLowerCase();
+  const codeKey=value=>String(value).replace(/[\s-]/g,"").toLowerCase();
+  const recoveryCode=()=>Array.from(random(20),n=>n.toString(16).padStart(2,"0")).join("").match(/.{5}/g).join("-");
+  const aad=(...parts)=>enc.encode(JSON.stringify(["folio.accounts.v1",...parts]));
+  const wrong="Het e-mailadres of wachtwoord klopt niet.";
+  let connection;
+  function database(){
+    if(!globalThis.crypto?.subtle||!globalThis.indexedDB)throw Error("Deze browser kan je account hier niet veilig openen. Open Folio in een normaal browservenster vanaf dit bestand of via HTTPS.");
+    if(!connection)connection=new Promise((resolve,reject)=>{
+      const req=indexedDB.open("folio-private-accounts-v1",1);
+      req.onupgradeneeded=()=>{
+        req.result.createObjectStore("profiles",{keyPath:"email"});
+        req.result.createObjectStore("papers",{keyPath:["owner","id"]}).createIndex("owner","owner");
+      };
+      req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();connection=null};resolve(db)};
+      req.onerror=()=>reject(Error("De lokale accountopslag is niet beschikbaar. Controleer of je browser opslag toestaat."));
+    }).catch(error=>{connection=null;throw error});
+    return connection;
+  }
+  function read(db,table,fn){
+    return new Promise((resolve,reject)=>{
+      const req=fn(db.transaction(table).objectStore(table));
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+  }
+  function write(db,table,fn,withProfile=false){
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction(withProfile?[table,"profiles"]:table,"readwrite");let reason;
+      tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error("Opslaan is mislukt."));
+      fn(tx.objectStore(table),error=>{reason=error;tx.abort()},tx);
+    });
+  }
+  async function passwordKey(secret,salt){
+    const material=await crypto.subtle.importKey("raw",enc.encode(secret),"PBKDF2",false,["deriveKey"]);
+    return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",iterations:rounds,salt},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  }
+  const dataKey=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+  async function seal(key,data,context){
+    const iv=random(12);
+    return {iv,cipher:await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:context},key,data)};
+  }
+  const unseal=(key,box,context)=>crypto.subtle.decrypt({name:"AES-GCM",iv:box.iv,additionalData:context},key,box.cipher);
+  async function wrap(secret,raw,owner,purpose){
+    const salt=random(16),key=await passwordKey(secret,salt);
+    return {salt,...await seal(key,raw,aad(owner,purpose))};
+  }
+  async function unwrap(secret,profile,purpose){
+    const box=profile[purpose],key=await passwordKey(secret,box.salt);
+    return new Uint8Array(await unseal(key,box,aad(profile.id,purpose)));
+  }
+  function checkPassword(pw){if(typeof pw!=="string"||pw.length<12||pw.length>256)throw Error("Gebruik een wachtwoord van 12 tot 256 tekens.")}
+  async function access(db,profile,raw){
+    const owner=profile.id;let key;
+    try{key=await dataKey(raw)}finally{raw.fill(0)}
+    function unlocked(){if(!key)throw Error("Log opnieuw in om je cv’s te openen.");return key}
+    function current(row){return !!key&&row?.id===owner&&row.version===profile.version}
+    async function checkSession(){
+      unlocked();
+      if(!current(await read(db,"profiles",s=>s.get(profile.email)))){key=null;unlocked()}
+    }
+    async function decode(row){
+      if(!row)return;
+      const bytes=await unseal(unlocked(),row,aad(owner,row.id,row.rev));unlocked();
+      return JSON.parse(dec.decode(bytes));
+    }
+    async function commit(d,remove){
+      unlocked();const saved={...d,rev:d.rev+1,updated:Date.now()};
+      const box=remove?null:await seal(key,enc.encode(JSON.stringify(saved)),aad(owner,d.id,saved.rev));unlocked();
+      await write(db,"papers",(store,abort,tx)=>{
+        const account=tx.objectStore("profiles").get(profile.email);
+        account.onsuccess=()=>{
+          if(!current(account.result))return abort(Error("Log opnieuw in om je cv’s te wijzigen."));
+          const req=store.get([owner,d.id]);
+          req.onsuccess=()=>{
+            if(!key)return abort(Error("Je bent uitgelogd."));
+            if((req.result?.rev||0)!==d.rev)return abort(Error("Dit cv is intussen gewijzigd. Bewaar een kopie en open het cv opnieuw."));
+            if(remove)store.delete([owner,d.id]);else store.put({owner,id:d.id,rev:saved.rev,...box});
+          };
+        };
+      },true);
+      return saved;
+    }
+    const repository={
+      async takeWelcome(){
+        unlocked();if(profile.welcomePending!==true)return false;let first=false;
+        await write(db,"profiles",(store,abort)=>{
+          const req=store.get(profile.email);req.onsuccess=()=>{
+            if(!current(req.result))return abort(Error("Log opnieuw in om je werkruimte te openen."));
+            if(req.result.welcomePending===true){store.put({...req.result,welcomePending:false});first=true}
+          };
+        });
+        return first;
+      },
+      async all(){await checkSession();const rows=await read(db,"papers",s=>s.index("owner").getAll(owner));unlocked();return Promise.all(rows.map(decode))},
+      async get(id){await checkSession();return decode(await read(db,"papers",s=>s.get([owner,id])))},
+      save:d=>commit(d,false),remove:d=>commit(d,true),lock(){key=null}
+    };
+    return {id:owner,email:profile.email,repository};
+  }
+  async function register(email,pw){
+    email=emailKey(email);checkPassword(pw);
+    if(email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email.split("@").length!==2)throw Error("Vul een geldig e-mailadres in.");
+    const db=await database(),id=Folio.uid(),raw=random(32),code=recoveryCode();
+    try{
+      const [password,recovery]=await Promise.all([wrap(pw,raw,id,"password"),wrap(codeKey(code),raw,id,"recovery")]);
+      const profile={id,email,password,recovery,version:1,welcomePending:true};
+      try{await write(db,"profiles",store=>store.add(profile))}catch(e){if(e.name==="ConstraintError")throw Error("Dit e-mailadres heeft hier al een account. Log in of gebruik je herstelcode.");throw e}
+      return {...await access(db,profile,raw),code};
+    }finally{raw.fill(0)}
+  }
+  async function login(email,pw){
+    const db=await database(),profile=await read(db,"profiles",s=>s.get(emailKey(email)));
+    if(!profile)throw Error(wrong);
+    let raw;try{raw=await unwrap(pw,profile,"password")}catch{throw Error(wrong)}
+    return access(db,profile,raw);
+  }
+  async function recover(email,code,pw){
+    checkPassword(pw);const db=await database(),profile=await read(db,"profiles",s=>s.get(emailKey(email)));
+    const message="Het e-mailadres of de herstelcode klopt niet.";
+    if(!profile)throw Error(message);
+    let raw;try{raw=await unwrap(codeKey(code),profile,"recovery")}catch{throw Error(message)}
+    try{
+      const nextCode=recoveryCode();
+      const [password,recovery]=await Promise.all([wrap(pw,raw,profile.id,"password"),wrap(codeKey(nextCode),raw,profile.id,"recovery")]);
+      const updated={...profile,password,recovery,version:profile.version+1};
+      await write(db,"profiles",(store,abort)=>{
+        const req=store.get(profile.email);req.onsuccess=()=>{
+          if(req.result?.version!==profile.version)return abort(Error("Dit account is intussen gewijzigd. Probeer het opnieuw."));
+          store.put({...req.result,password,recovery,version:updated.version});
+        };
+      });
+      return {...await access(db,updated,raw),code:nextCode};
+    }finally{raw.fill(0)}
+  }
+  return {register,login,recover};
+})();
+</script>
   <script>"use strict";
 const PageLayouts = (() => {
   function initials(name){
@@ -1582,45 +1739,69 @@ const Showcase=(()=>{
 </script>
   <script>"use strict";
 const SignIn=(()=>{
-  async function connect(){
-    const db=await new Promise((ok,no)=>{
-      const request=indexedDB.open('mijnfolio-pages-demo-v1',1);
-      request.onupgradeneeded=()=>{
-        const papers=request.result.createObjectStore('papers',{keyPath:'id'});
-        const sample=Gallery.example('maison');sample.rev=1;papers.add(sample);
-        const flags=request.result.createObjectStore('flags');flags.put(true,'welcome');
-      };
-      request.onsuccess=()=>ok(request.result);request.onerror=()=>no(request.error);
-    });
-    function run(table,mode,operation){
-      return new Promise((ok,no)=>{
-        const tx=db.transaction(table,mode),store=tx.objectStore(table);
-        let value,problem;
-        const output=result=>{value=result};
-        const reject=message=>{problem=Error(message);tx.abort()};
-        tx.oncomplete=()=>ok(value);tx.onabort=()=>no(problem||tx.error||Error('Opslaan is mislukt.'));
-        operation(store,output,reject);
-      });
+  const $=s=>document.querySelector(s);
+  const labels={
+    login:["Welkom terug.","Log in om verder te werken aan je cv’s.","Inloggen","Nog geen account?","Account aanmaken"],
+    register:["Account aanmaken.","Maak een eigen werkruimte voor je cv’s op dit apparaat.","Account aanmaken","Al een account?","Inloggen"],
+    recover:["Wachtwoord herstellen.","Gebruik de herstelcode die je bij registratie hebt gekregen.","Nieuw wachtwoord opslaan","Weet je je wachtwoord weer?","Inloggen"]
+  };
+  const eye=hidden=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/>'+(hidden?'':'<path d="m3 3 18 18"/>')+'</svg>';
+  function init(openWorkspace,notifyReset){
+    let mode="login",busy=false,pending=null;
+    const form=$("#account-form"),password=$("#gate-password"),email=$("#gate-email"),code=$("#gate-code"),error=$("#gate-error"),submit=$("#gate-submit");
+    const showPassword=visible=>{
+      password.type=visible?"text":"password";const b=$("#toggle-password");
+      b.innerHTML=eye(!visible);b.setAttribute("aria-label",visible?"Wachtwoord verbergen":"Wachtwoord tonen");b.setAttribute("aria-pressed",String(visible));
+    };
+    function setMode(next,focus=true){
+      mode=next;const [title,subtitle,verb,intro,link]=labels[mode];
+      $("#gate-title").textContent=title;$("#gate-intro").textContent=subtitle;submit.firstElementChild.textContent=verb;
+      $("#gate-switch span").textContent=intro;$("#gate-switch button").textContent=link;$("#gate-switch").hidden=false;
+      $("#password-label").textContent=mode==="recover"?"Nieuw wachtwoord":"Wachtwoord";
+      password.autocomplete=mode==="login"?"current-password":"new-password";password.minLength=mode==="login"?1:12;
+      $("#password-hint").hidden=mode==="login";$("#forgot-action").hidden=mode!=="login";
+      $("#recovery-field").hidden=mode!=="recover";code.required=mode==="recover";
+      password.value="";code.value="";showPassword(false);error.hidden=true;form.hidden=false;$("#save-code").hidden=true;
+      document.title=verb+" — MijnFolio";if(focus)email.focus();
     }
-    function read(table,key,all=false){return run(table,'readonly',(s,out)=>{
-      const r=all?s.getAll():s.get(key);r.onsuccess=()=>out(r.result);
-    })}
-    function edit(doc,remove){return run('papers','readwrite',(s,out,reject)=>{
-      const r=s.get(doc.id);r.onsuccess=()=>{
-        if((r.result?.rev||0)!==doc.rev)return reject('Dit cv is in een ander venster gewijzigd. Open het opnieuw.');
-        if(remove){s.delete(doc.id);return}
-        const saved={...doc,rev:doc.rev+1,updated:Date.now()};s.put(saved);out(saved);
-      };
-    })}
-    return {all:()=>read('papers',null,true),get:id=>read('papers',id),save:d=>edit(d,false),remove:d=>edit(d,true),
-      takeWelcome:()=>run('flags','readwrite',(s,out)=>{const r=s.get('welcome');r.onsuccess=()=>{out(r.result===true);s.delete('welcome')}}),
-      lock:()=>db.close()};
-  }
-  function init(open){
-    Showcase.init();const btn=document.querySelector('#demo-enter'),error=document.querySelector('#demo-error');
-    btn.onclick=async()=>{btn.disabled=true;error.hidden=true;let repository;try{
-      repository=await connect();await open({id:'mijnfolio-pages',onDevice:true,email:'Je cv’s worden in deze browser op dit apparaat bewaard.',repository});
-    }catch{repository?.lock();error.textContent='De browseropslag kon niet worden geopend. Sta lokale opslag toe in je browser en open de studio opnieuw.';error.hidden=false}finally{btn.disabled=false}};
+    function problem(e){error.textContent=e.message||"Openen is mislukt. Probeer het opnieuw.";error.hidden=false}
+    function setBusy(state){
+      busy=state;submit.disabled=state;form.setAttribute("aria-busy",String(state));$("#enter-account").disabled=state;
+    }
+    async function enter(account){
+      await openWorkspace(account);form.reset();password.value="";code.value="";$("#issued-code").value="";pending=null;
+    }
+    function receipt(account){
+      pending=account;$("#gate-title").textContent="Je herstelcode.";
+      $("#gate-intro").textContent="Bewaar deze code op een veilige plek. Hiermee kun je een nieuw wachtwoord instellen en je cv’s terugkrijgen.";
+      form.reset();form.hidden=true;$("#gate-switch").hidden=true;$("#save-code").hidden=false;$("#issued-code").value=account.code;
+      document.title="Herstelcode — MijnFolio";$("#download-code").focus();
+    }
+    $("#toggle-password").addEventListener("click",()=>showPassword(password.type==="password"));
+    $("#gate-switch button").addEventListener("click",()=>{if(!busy)setMode(mode==="login"?"register":"login")});
+    $("#forgot-action").addEventListener("click",()=>{if(!busy)setMode("recover")});
+    form.addEventListener("submit",async e=>{
+      e.preventDefault();if(busy)return;setBusy(true);error.hidden=true;
+      try{
+        if(mode==="login"){const account=await FolioAccounts.login(email.value,password.value);await enter(account)}
+        else{
+          const account=mode==="register"?await FolioAccounts.register(email.value,password.value):await FolioAccounts.recover(email.value,code.value,password.value);
+          if(mode==="recover")notifyReset(account.id);
+          receipt(account);
+        }
+      }catch(e){problem(e)}finally{setBusy(false)}
+    });
+    $("#enter-account").addEventListener("click",async()=>{
+      if(!pending||busy)return;setBusy(true);
+      try{await enter(pending)}catch(e){pending?.repository.lock();pending=null;$("#issued-code").value="";setMode("login");problem(e)}finally{setBusy(false)}
+    });
+    $("#download-code").addEventListener("click",()=>{
+      if(!pending)return;
+      const body="Folio CV Studio · herstelcode\r\n\r\nAccount: "+pending.email+"\r\nCode: "+pending.code+"\r\n\r\nGebruik deze code bij Wachtwoord vergeten in dezelfde lokale werkruimte. Bewaar de code privé.";
+      const url=URL.createObjectURL(new Blob([body],{type:"text/plain;charset=utf-8"}));
+      const a=document.createElement("a");a.href=url;a.download="Folio-herstelcode.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    });
+    setMode("login",false);Showcase.init();
   }
   return {init};
 })();
