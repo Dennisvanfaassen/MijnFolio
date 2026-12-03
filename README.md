@@ -1,12 +1,12 @@
 # MijnFolio
 
-[Open de interactieve GitHub-demo](https://dennisvanfaassen.github.io/MijnFolio/) · [Open de cv-teststudio](https://dennisvanfaassen.github.io/MijnFolio/studio/)
+[Bekijk de website](https://dennisvanfaassen.github.io/MijnFolio/) · [Open de cv-studio](https://dennisvanfaassen.github.io/MijnFolio/studio/)
 
-MijnFolio is een Nederlandstalige cv-editor met verschillende ontwerpen en kleurenschema’s, versleepbare secties, bewerken per regel en PDF-export. Op de demo-homepage staan de bladerbare cv-collectie en drie echte productvideo’s.
+MijnFolio is een Nederlandstalige cv-editor met verschillende ontwerpen en kleurenschema’s, versleepbare secties, bewerken per regel en PDF-export. Op de homepage staan de bladerbare cv-collectie en drie echte productvideo’s.
 
-## De publieke demo
+## De website op GitHub Pages
 
-De branch **gh-pages** bevat de statische demonstratie. De teststudio opent zonder registratie en begint met een fictief voorbeeld-cv. Documenten worden in IndexedDB van de bezoeker bewaard. Een bewerkbare kopie of PDF kan worden gedownload. De getoonde tarieven zijn onderdeel van het ontwerpvoorbeeld. De demo verwerkt geen bestellingen, klantaccounts of betalingen.
+De branch **gh-pages** bevat de openbare website en de cv-studio. Bezoekers kunnen direct een cv maken, bewerken en exporteren. De studio bewaart documenten in de browser van de bezoeker (IndexedDB). De prijzensectie beschrijft de komende online werkruimte. De statische website verwerkt geen bestellingen of betalingen.
 
 Voor GitHub Pages is de publicatiebron **Deploy from a branch → gh-pages → / (root)**. Bouw na een wijziging de inhoud van de publicatiebranch opnieuw vanuit een checkout van **main** met Node.js 24:
 

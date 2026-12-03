@@ -85,7 +85,7 @@
       all('.reveal').forEach(el=>io.observe(el));
     }
   }
-  if(document.body.dataset.page==='project-demo')return;
+  if(document.body.dataset.page==='browser-studio')return;
   if(preview){
     const note=$('#preview-note');
     document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;

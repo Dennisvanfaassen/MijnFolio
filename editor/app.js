@@ -160,12 +160,12 @@
       (lastRemoval?.doc===d.id?'<button class="text-btn" data-action="undo-remove">Verwijdering ongedaan maken</button>':'')+
       blockList(d)+'<div class="side-footer"><button class="text-btn" data-action="vacancy">'+ico("spark")+'Afstemmen op een vacature</button></div>';
   }
-  function render(){if(!st.doc)return;view("editor");$("#doc-title").textContent=st.doc.title;document.title=st.doc.title+" — Folio";renderPanel();renderPaper()}
+  function render(){if(!st.doc)return;view("editor");$("#doc-title").textContent=st.doc.title;document.title=st.doc.title+" — MijnFolio";renderPanel();renderPaper()}
   async function home(){
     if(!canLeave())return;
     hideQuick();if($("#toast [data-action=undo-remove]"))$("#toast").hidden=true;
     const docs=(await repo.all()).filter(d=>d.id!=="base").sort((a,b)=>b.updated-a.updated);
-    view("home");document.title="Mijn cv’s — Folio";
+    view("home");document.title="Mijn cv’s — MijnFolio";
     $("#library-view").innerHTML='<div class="library-head"><div><span class="crumb">Mijn werkruimte</span><h1>Mijn cv’s</h1><p class="hint">'+docs.length+' '+(docs.length===1?'document':'documenten')+' op dit apparaat</p></div><div class="library-actions"><button class="btn secondary" data-action="guide">'+ico("book")+'Starthulp</button><button class="btn secondary" data-action="import">'+ico("upload")+'Importeren</button><button class="btn primary" data-action="new">'+ico("plus")+'Nieuw cv</button></div></div><div class="cv-grid">'+
       docs.map(d=>{
         const draft=Guide.isDraft(d),attr=' data-id="'+esc(d.id)+'"';
@@ -220,7 +220,7 @@
       hideQuick();st.doc=before.doc;st.tab=before.tab;st.zoom=before.zoom;st.dirty=before.dirty;lastRemoval=before.removal;
       if(before.focus)focusCanvas();mobilePane(before.pane);
       if(st.doc)render();else{itemGroups.clear();for(const id of ["#panel","#pages","#print-pages","#measure"])$(id).replaceChildren()}
-      view("home");document.title="Mijn cv’s — Folio";Gallery.observeVisible();$('[data-action="guide"]').focus();
+      view("home");document.title="Mijn cv’s — MijnFolio";Gallery.observeVisible();$('[data-action="guide"]').focus();
     }});
   }
   async function openDoc(id){if(!canLeave())return;const d=await repo.get(id);if(!d){await home();return}st.doc=d;st.dirty=false;st.zoom=null;st.tab="content";storageStatus();render();$("#viewport").scrollTop=0}
@@ -380,7 +380,7 @@
     const id=b.dataset.id,s=st.doc?.sections.find(x=>x.id===id);
     switch(a){
       case "close":close();break;
-      case "account":if(account)modal("Mijn account",'<p class="account-details">'+esc(account.email)+'</p><div class="choice-grid">'+option("logout","user","Uitloggen","Sluit je persoonlijke werkruimte op dit apparaat.")+'</div>');break;
+      case "account":if(account)modal(account.onDevice?"Mijn werkruimte":"Mijn account",'<p class="account-details">'+esc(account.email)+'</p><div class="choice-grid">'+option("logout","user",account.onDevice?"Werkruimte sluiten":"Uitloggen","Sluit je persoonlijke werkruimte op dit apparaat.")+'</div>');break;
       case "logout":if(account&&canLeave()){notifyLock(account.id);lockWorkspace()}break;
       case "home":await home();break;
       case "guide":showWelcome();break;
@@ -549,12 +549,14 @@
     Guide.abort();
     repo?.lock();repo=null;account=null;st.doc=null;st.dirty=false;lastRemoval=null;modalSave=null;
     $("#shell").hidden=true;$("#print-pages").replaceChildren();$("#measure").replaceChildren();if($("#dialog").open)$("#dialog").close();
-    document.title="Inloggen — Folio";location.reload();
+    location.reload();
   }
   async function openWorkspace(session){
-    account={id:session.id,email:session.email};repo=session.repository;
+    account={id:session.id,email:session.email,onDevice:session.onDevice===true};repo=session.repository;
     try{
-      await home();const first=await repo.takeWelcome().catch(()=>false);$("#nav-account").title="Mijn account · "+account.email;
+      await home();const first=await repo.takeWelcome().catch(()=>false);const accountButton=$("#nav-account");
+      accountButton.title=account.onDevice?"Mijn werkruimte":"Mijn account · "+account.email;
+      accountButton.setAttribute("aria-label",account.onDevice?"Mijn werkruimte":"Mijn account");
       $("#account-gate").hidden=true;$("#shell").hidden=false;document.body.classList.remove("locked");
       Gallery.observeVisible();$("#library-view h1").tabIndex=-1;$("#library-view h1").focus();storageStatus();
       if(first)showWelcome(false);

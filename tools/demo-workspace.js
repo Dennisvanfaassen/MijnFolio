@@ -37,8 +37,8 @@ const SignIn=(()=>{
   function init(open){
     Showcase.init();const btn=document.querySelector('#demo-enter'),error=document.querySelector('#demo-error');
     btn.onclick=async()=>{btn.disabled=true;error.hidden=true;let repository;try{
-      repository=await connect();await open({id:'mijnfolio-pages',email:'Lokale testwerkruimte',repository});
-    }catch{repository?.lock();error.textContent='De browseropslag kon niet worden geopend. Open de demo in een normaal browservenster.';error.hidden=false}finally{btn.disabled=false}};
+      repository=await connect();await open({id:'mijnfolio-pages',onDevice:true,email:'Je cv’s worden in deze browser op dit apparaat bewaard.',repository});
+    }catch{repository?.lock();error.textContent='De browseropslag kon niet worden geopend. Sta lokale opslag toe in je browser en open de studio opnieuw.';error.hidden=false}finally{btn.disabled=false}};
   }
   return {init};
 })();
