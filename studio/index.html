@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Folio — CV-studio</title>
+  <title>CV-studio · MijnFolio</title>
   <style>/* Document layout and its identical A4 print geometry. */
 :root{--paper-font:"Baskervville",Georgia,"Times New Roman",serif} *{box-sizing:border-box}
 .sheet{--tone:#245549;width:210mm;height:297mm;display:flex;flex-direction:column;position:relative;background:#fff;color:#262f2b;padding:15mm 16mm 13mm;line-height:1.52;font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:10.4pt;overflow:hidden;overflow-wrap:anywhere}.sheet *{min-width:0}.paper-header{border-top:4px solid var(--tone);padding-top:7mm;padding-bottom:6mm;border-bottom:1px solid #d7dfd9;display:flex;align-items:center;gap:7mm}.identity{flex:1}.cv-name{font:normal 37pt/1.06 var(--paper-font);letter-spacing:-1.6pt;color:var(--tone);margin:0 0 2mm}.cv-role{font-size:12pt;font-weight:600;color:var(--tone);margin:0}.contact-line{margin-top:4mm;display:flex;flex-wrap:wrap;gap:1mm 4mm;font-size:8.6pt;color:#48574e}.photo{width:25mm;height:30mm;object-fit:cover;border-radius:2mm}.paper-content{flex:1;min-height:0;display:flex;gap:8mm;padding-top:6mm}.paper-col{flex:1;display:flex;flex-direction:column;min-width:0;overflow:visible}.paper-col.side{flex:0 0 30%;padding:0 0 0 5mm;border-left:1px solid #d4dfd6}.sheet.kolom .paper-header{background:var(--tone);color:white;padding:8mm;border:0}.sheet.kolom .cv-name,.sheet.kolom .cv-role,.sheet.kolom .contact-line{color:white}.sheet.kolom .paper-col.side{background:#f0f3ef;border:0;padding:5mm;flex-basis:32%}.sheet.atelier .paper-header{border-top:0;border-bottom:3px solid var(--tone);padding:0 0 5mm}.sheet.atelier .cv-name{font-family:"Inter","Segoe UI",sans-serif;font-weight:700;letter-spacing:-2.4pt}.paper-footer{margin-top:5mm;border-top:1px solid #d6ddd5;padding-top:2mm;display:flex;justify-content:space-between;color:#69736c;font-size:8pt;gap:3mm}.cv-heading{font-size:12.3pt;font-weight:680;line-height:1.25;color:var(--tone);margin:4.7mm 0 2.4mm;letter-spacing:-.2pt}.paper-col>.cv-heading:first-child{margin-top:0}.cv-text,.cv-entry-body{white-space:pre-wrap;margin:0 0 1.8mm}.cv-entry{font-weight:650;margin:2mm 0 .4mm;font-size:10.7pt}.cv-entry-meta{color:#53675d;font-size:9.1pt;margin:0 0 1.6mm}.cv-tags{display:flex;flex-wrap:wrap;gap:1.8mm;margin:0 0 1.8mm}.cv-tags>span{background:#f0f3ed;border:1px solid #d9e1d8;padding:.5mm 2mm;border-radius:1.2mm;font-size:9pt}.paper-img{width:100%;max-height:53mm;object-fit:contain;object-position:left center;display:block;margin:1mm 0 2mm}.continuation{font-size:10pt;font-weight:600;color:var(--tone);padding-bottom:3mm;border-bottom:2px solid var(--tone)}#measure{position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none}#print-pages{display:none}
@@ -650,11 +650,11 @@ body.locked:has(#showcase-dialog[open]) { overflow: hidden; }
 </style>
 </head>
 <body class="locked">
-  <main id="account-gate" aria-label="Toegang tot Folio">
+  <main id="account-gate" aria-label="Toegang tot MijnFolio">
     <div class="auth-frame">
       <section class="auth-left" aria-labelledby="gate-title">
-        <div class="auth-wordmark"><span class="brandmark" aria-hidden="true"><i></i><i></i></span>Folio<span class="auth-product">CV Studio</span></div>
-        <div class="auth-center"><div class="auth-intro"><h1>Jouw teststudio.</h1><p>Probeer de editor met het voorbeeld-cv of maak zelf een ontwerp. Je cv’s blijven in deze browser.</p></div><button id="demo-enter" class="gate-primary" type="button">Open de teststudio</button><p id="demo-error" class="gate-error" role="alert" hidden></p><p class="gate-switch"><a href="../">Terug naar MijnFolio</a></p></div><p class="auth-local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lokale werkruimte op dit apparaat</p>
+        <div class="auth-wordmark"><span class="brandmark" aria-hidden="true"><i></i><i></i></span>MijnFolio<span class="auth-product">CV Studio</span></div>
+        <div class="auth-center"><div class="auth-intro"><h1 id="gate-title">Jouw cv-studio.</h1><p>Werk verder aan je cv of begin met een nieuw ontwerp.</p></div><button id="demo-enter" class="gate-primary" type="button">Open mijn werkruimte</button><p id="demo-error" class="gate-error" role="alert" hidden></p><p class="gate-switch"><a href="../">Terug naar MijnFolio</a></p></div><p class="auth-local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Lokale werkruimte op dit apparaat</p>
       </section>
       <aside class="auth-art" aria-label="Ontwerpcollectie" aria-roledescription="carrousel">
         <button type="button" id="art-expand" class="art-expand" aria-haspopup="dialog" aria-controls="showcase-dialog"><span data-icon="expand"></span>Vergroten</button>
@@ -677,8 +677,8 @@ body.locked:has(#showcase-dialog[open]) { overflow: hidden; }
     </dialog>
   </main>
   <div id="shell" hidden>
-    <aside class="app-rail" aria-label="Folio">
-      <a class="brand" href="#" data-action="home" aria-label="Folio, mijn cv’s"><span class="brandmark" aria-hidden="true"><i></i><i></i></span><b>Folio</b></a>
+    <aside class="app-rail" aria-label="MijnFolio">
+      <a class="brand" href="#" data-action="home" aria-label="MijnFolio, mijn cv’s"><span class="brandmark" aria-hidden="true"><i></i><i></i></span><b>Folio</b></a>
       <nav class="rail-nav" aria-label="Hoofdnavigatie">
         <button id="nav-home" class="rail-button" data-action="home" title="Mijn cv’s" aria-label="Mijn cv’s"><span data-icon="grid"></span></button>
         <button id="nav-editor" class="rail-button selected" data-action="editor" title="CV-editor" aria-label="CV-editor" aria-current="page"><span data-icon="edit-file"></span></button>
@@ -1619,8 +1619,8 @@ const SignIn=(()=>{
   function init(open){
     Showcase.init();const btn=document.querySelector('#demo-enter'),error=document.querySelector('#demo-error');
     btn.onclick=async()=>{btn.disabled=true;error.hidden=true;let repository;try{
-      repository=await connect();await open({id:'mijnfolio-pages',email:'Lokale testwerkruimte',repository});
-    }catch{repository?.lock();error.textContent='De browseropslag kon niet worden geopend. Open de demo in een normaal browservenster.';error.hidden=false}finally{btn.disabled=false}};
+      repository=await connect();await open({id:'mijnfolio-pages',onDevice:true,email:'Je cv’s worden in deze browser op dit apparaat bewaard.',repository});
+    }catch{repository?.lock();error.textContent='De browseropslag kon niet worden geopend. Sta lokale opslag toe in je browser en open de studio opnieuw.';error.hidden=false}finally{btn.disabled=false}};
   }
   return {init};
 })();
@@ -1991,12 +1991,12 @@ const Guide=(()=>{
       (lastRemoval?.doc===d.id?'<button class="text-btn" data-action="undo-remove">Verwijdering ongedaan maken</button>':'')+
       blockList(d)+'<div class="side-footer"><button class="text-btn" data-action="vacancy">'+ico("spark")+'Afstemmen op een vacature</button></div>';
   }
-  function render(){if(!st.doc)return;view("editor");$("#doc-title").textContent=st.doc.title;document.title=st.doc.title+" — Folio";renderPanel();renderPaper()}
+  function render(){if(!st.doc)return;view("editor");$("#doc-title").textContent=st.doc.title;document.title=st.doc.title+" — MijnFolio";renderPanel();renderPaper()}
   async function home(){
     if(!canLeave())return;
     hideQuick();if($("#toast [data-action=undo-remove]"))$("#toast").hidden=true;
     const docs=(await repo.all()).filter(d=>d.id!=="base").sort((a,b)=>b.updated-a.updated);
-    view("home");document.title="Mijn cv’s — Folio";
+    view("home");document.title="Mijn cv’s — MijnFolio";
     $("#library-view").innerHTML='<div class="library-head"><div><span class="crumb">Mijn werkruimte</span><h1>Mijn cv’s</h1><p class="hint">'+docs.length+' '+(docs.length===1?'document':'documenten')+' op dit apparaat</p></div><div class="library-actions"><button class="btn secondary" data-action="guide">'+ico("book")+'Starthulp</button><button class="btn secondary" data-action="import">'+ico("upload")+'Importeren</button><button class="btn primary" data-action="new">'+ico("plus")+'Nieuw cv</button></div></div><div class="cv-grid">'+
       docs.map(d=>{
         const draft=Guide.isDraft(d),attr=' data-id="'+esc(d.id)+'"';
@@ -2051,7 +2051,7 @@ const Guide=(()=>{
       hideQuick();st.doc=before.doc;st.tab=before.tab;st.zoom=before.zoom;st.dirty=before.dirty;lastRemoval=before.removal;
       if(before.focus)focusCanvas();mobilePane(before.pane);
       if(st.doc)render();else{itemGroups.clear();for(const id of ["#panel","#pages","#print-pages","#measure"])$(id).replaceChildren()}
-      view("home");document.title="Mijn cv’s — Folio";Gallery.observeVisible();$('[data-action="guide"]').focus();
+      view("home");document.title="Mijn cv’s — MijnFolio";Gallery.observeVisible();$('[data-action="guide"]').focus();
     }});
   }
   async function openDoc(id){if(!canLeave())return;const d=await repo.get(id);if(!d){await home();return}st.doc=d;st.dirty=false;st.zoom=null;st.tab="content";storageStatus();render();$("#viewport").scrollTop=0}
@@ -2211,7 +2211,7 @@ const Guide=(()=>{
     const id=b.dataset.id,s=st.doc?.sections.find(x=>x.id===id);
     switch(a){
       case "close":close();break;
-      case "account":if(account)modal("Mijn account",'<p class="account-details">'+esc(account.email)+'</p><div class="choice-grid">'+option("logout","user","Uitloggen","Sluit je persoonlijke werkruimte op dit apparaat.")+'</div>');break;
+      case "account":if(account)modal(account.onDevice?"Mijn werkruimte":"Mijn account",'<p class="account-details">'+esc(account.email)+'</p><div class="choice-grid">'+option("logout","user",account.onDevice?"Werkruimte sluiten":"Uitloggen","Sluit je persoonlijke werkruimte op dit apparaat.")+'</div>');break;
       case "logout":if(account&&canLeave()){notifyLock(account.id);lockWorkspace()}break;
       case "home":await home();break;
       case "guide":showWelcome();break;
@@ -2380,12 +2380,14 @@ const Guide=(()=>{
     Guide.abort();
     repo?.lock();repo=null;account=null;st.doc=null;st.dirty=false;lastRemoval=null;modalSave=null;
     $("#shell").hidden=true;$("#print-pages").replaceChildren();$("#measure").replaceChildren();if($("#dialog").open)$("#dialog").close();
-    document.title="Inloggen — Folio";location.reload();
+    location.reload();
   }
   async function openWorkspace(session){
-    account={id:session.id,email:session.email};repo=session.repository;
+    account={id:session.id,email:session.email,onDevice:session.onDevice===true};repo=session.repository;
     try{
-      await home();const first=await repo.takeWelcome().catch(()=>false);$("#nav-account").title="Mijn account · "+account.email;
+      await home();const first=await repo.takeWelcome().catch(()=>false);const accountButton=$("#nav-account");
+      accountButton.title=account.onDevice?"Mijn werkruimte":"Mijn account · "+account.email;
+      accountButton.setAttribute("aria-label",account.onDevice?"Mijn werkruimte":"Mijn account");
       $("#account-gate").hidden=true;$("#shell").hidden=false;document.body.classList.remove("locked");
       Gallery.observeVisible();$("#library-view h1").tabIndex=-1;$("#library-view h1").focus();storageStatus();
       if(first)showWelcome(false);
